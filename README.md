@@ -1,59 +1,91 @@
-# NgxWujie
+# ngx-wujie
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.15.
+Angular wrapper for [wujie](https://github.com/Tencent/wujie) micro-frontend framework.
 
-## Development server
-
-To start a local development server, run:
+## Installation
 
 ```bash
-ng serve
+npm install ngx-wujie
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Usage
 
-## Code scaffolding
+### 1. Import the module
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+```typescript
+// in module
+import { NgxWujieComponent } from "ngx-wujie";
+
+@NgModule({
+  imports: [NgxWujieComponent],
+})
+export class AppModule {}
+
+//in standalone component
+
+import { NgxWujieComponent } from "ngx-wujie";
+@Component({
+  selector: "app-root",
+  imports: [NgxWujieComponent],
+  standalone: true,
+})
+export class AppComponent {}
+```
+
+### 2. Use the component
+
+```html
+<ngx-wujie [name]="'micro-app'" [url]="'http://localhost:3000'" [sync]="true" [alive]="true" [props]="{ data: 'from main app' }" (mount)="onMount($event)" (unmount)="onUnmount($event)" (error)="onError($event)"> </ngx-wujie>
+```
+
+## API
+
+### Inputs
+
+- `name`: The name of the micro-frontend application
+- `url`: The URL of the micro-frontend application
+- `sync`: Whether to load the micro-frontend synchronously
+- `alive`: Whether to keep the micro-frontend alive when switching
+- `props`: Props to pass to the micro-frontend
+- `fetch`: Custom fetch function
+- `fiber`: Whether to use fiber mode
+- `degrade`: Whether to degrade to iframe mode
+- `plugins`: Custom plugins
+- `replace`: Whether to replace the current page
+- `attrs`: Custom attributes
+
+### Outputs
+
+- `mount`: Emitted before the micro-frontend is mounted
+- `unmount`: Emitted after the micro-frontend is unmounted
+- `error`: Emitted when an error occurs
+
+## Development
+
+### Build the library
 
 ```bash
-ng generate component component-name
+npm run build:lib
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Test the library
 
 ```bash
-ng generate --help
+npm run test:lib
 ```
 
-## Building
-
-To build the project run:
+### Package the library
 
 ```bash
-ng build
+npm run package
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Publish to npm
 
 ```bash
-ng test
+npm run publish:lib
 ```
 
-## Running end-to-end tests
+## License
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT

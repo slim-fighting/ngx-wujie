@@ -1,0 +1,37 @@
+{
+  "name": "ngx-wujie",
+  "version": "0.0.1",
+  "description": "Angular wrapper for wujie micro-frontend framework",
+  "keywords": [
+    "angular",
+    "wujie",
+    "micro-frontend",
+    "microfrontend"
+  ],
+  "author": "slim-fighting",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/slim-fighting/ngx-wujie.git"
+  },
+  "bugs": {
+    "url": "https://github.com/slim-fighting/ngx-wujie/issues"
+  },
+  "homepage": "https://github.com/slim-fighting/ngx-wujie#readme",
+  "main": "bundles/ngx-wujie.umd.js",
+  "module": "fesm2015/ngx-wujie.js",
+  "es2015": "fesm2015/ngx-wujie.js",
+  "esm2015": "esm2015/ngx-wujie.js",
+  "fesm2015": "fesm2015/ngx-wujie.js",
+  "typings": "ngx-wujie.d.ts",
+  "metadata": "ngx-wujie.metadata.json",
+  "peerDependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "wujie": ">=1.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

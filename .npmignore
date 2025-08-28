@@ -1,0 +1,38 @@
+# Source files
+src/
+projects/
+*.ts
+!*.d.ts
+
+# Build files
+.angular/
+dist/
+!dist/ngx-wujie/
+
+# Development files
+.vscode/
+.editorconfig
+.git/
+.gitignore
+README.md
+turbo.json
+tsconfig.json
+angular.json
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Test files
+*.spec.ts
+karma.conf.js
+test.ts
+
+# IDE files
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
